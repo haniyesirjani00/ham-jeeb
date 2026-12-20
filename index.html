@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18191a" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/IRANSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IRANSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<title>هم‌جیب</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root.framed{--sat:34px;--sab:18px}
+@font-face{font-family:IRANSans;src:url(fonts/IRANSans-Regular.woff2) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:IRANSans;src:url(fonts/IRANSans-Bold.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#f8f8f8;--card:#fff;--text:#292a2e;--sec:#6b6e76;--ter:#dddee1;
+  --sep:rgba(11,18,14,.1);--fill:rgba(5,21,36,.06);--fill2:rgba(11,18,14,.12);
+  --accent:var(--c-blue-bold);--green:#216e4e;--red:#ae2e24;--h:var(--c-orange);--k:var(--c-purple);
+  --bar:rgba(248,248,248,.86);--scrim:rgba(5,12,31,.45);--shadow:0 0 0 1px rgba(11,18,14,.06),0 1px 2px rgba(30,31,33,.06);
+  /* Atlassian accent colours: icon, subtlest background, bolder */
+  --c-gray:#7d818a;--c-gray-bg:#f0f1f2;--c-gray-bold:#6b6e76;
+  --c-red:#c9372c;--c-red-bg:#ffeceb;--c-red-bold:#c9372c;
+  --c-orange:#e06c00;--c-orange-bg:#fff5db;--c-orange-bold:#bd5b00;
+  --c-yellow:#b38600;--c-yellow-bg:#fef7c8;--c-yellow-bold:#946f00;
+  --c-lime:#6a9a23;--c-lime-bg:#efffd6;--c-lime-bold:#5b7f24;
+  --c-green:#22a06b;--c-green-bg:#dcfff1;--c-green-bold:#1f845a;
+  --c-teal:#2898bd;--c-teal-bg:#e7f9ff;--c-teal-bold:#227d9b;
+  --c-blue:#357de8;--c-blue-bg:#e9f2fe;--c-blue-bold:#1868db;
+  --c-purple:#af59e1;--c-purple-bg:#f8eefe;--c-purple-bold:#964ac0;
+  --c-magenta:#cd519d;--c-magenta-bg:#ffecf8;--c-magenta-bold:#ae4787;
+  /* type scale */
+  --t-cap:13px;--t-sub:15px;--t-body:16px;--t-head:17px;--t-num:20px;--t-title:30px;--t-big:32px;--t-hero:44px;
+  /* radius */
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:22px;--r-pill:999px;
+  /* spacing */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;
+  /* elevation + motion */
+  --sh-float:0 6px 18px rgba(0,0,0,.18);--sh-sheet:0 -10px 40px rgba(0,0,0,.18);--sh-seg:0 2px 6px rgba(0,0,0,.12);
+  --press:transform .1s ease-out;
+  --on-accent:#fff;--seg-on:var(--card);--toast-bg:rgba(20,22,26,.94);--toast-ink:#fff;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#18191a;--card:#242528;--text:#cecfd2;--sec:#96999e;--ter:#4b4d51;
+  --sep:rgba(227,228,242,.12);--fill:rgba(206,206,217,.07);--fill2:rgba(227,228,242,.12);
+  --green:#7ee2b8;--red:#fd9891;
+  --bar:rgba(24,25,26,.86);--scrim:rgba(0,0,0,.6);--shadow:none;--seg-on:#3b3d42;--on-accent:#1f1f21;--toast-bg:rgba(206,207,210,.96);--toast-ink:#1f1f21;
+  /* Atlassian accent colours: icon, subtlest background, bolder */
+  --c-gray:#7e8188;--c-gray-bg:#303134;--c-gray-bold:#96999e;
+  --c-red:#e2483d;--c-red-bg:#42221f;--c-red-bold:#f87168;
+  --c-orange:#f68909;--c-orange-bg:#3a2c1f;--c-orange-bold:#fca700;
+  --c-yellow:#eed12b;--c-yellow-bg:#332e1b;--c-yellow-bold:#ddb30e;
+  --c-lime:#82b536;--c-lime-bg:#28311b;--c-lime-bold:#94c748;
+  --c-green:#2abb7f;--c-green-bg:#1c3329;--c-green-bold:#4bce97;
+  --c-teal:#42b2d7;--c-teal-bg:#1e3137;--c-teal-bold:#6cc3e0;
+  --c-blue:#4688ec;--c-blue-bg:#1c2b42;--c-blue-bold:#669df1;
+  --c-purple:#bf63f3;--c-purple-bg:#35243f;--c-purple-bold:#c97cf4;
+  --c-magenta:#da62ac;--c-magenta-bg:#3d2232;--c-magenta-bold:#e774bb;
+}}
+:root[data-theme=dark]{
+  --bg:#18191a;--card:#242528;--text:#cecfd2;--sec:#96999e;--ter:#4b4d51;
+  --sep:rgba(227,228,242,.12);--fill:rgba(206,206,217,.07);--fill2:rgba(227,228,242,.12);
+  --green:#7ee2b8;--red:#fd9891;
+  --bar:rgba(24,25,26,.86);--scrim:rgba(0,0,0,.6);--shadow:none;--seg-on:#3b3d42;--on-accent:#1f1f21;--toast-bg:rgba(206,207,210,.96);--toast-ink:#1f1f21;
+  /* Atlassian accent colours: icon, subtlest background, bolder */
+  --c-gray:#7e8188;--c-gray-bg:#303134;--c-gray-bold:#96999e;
+  --c-red:#e2483d;--c-red-bg:#42221f;--c-red-bold:#f87168;
+  --c-orange:#f68909;--c-orange-bg:#3a2c1f;--c-orange-bold:#fca700;
+  --c-yellow:#eed12b;--c-yellow-bg:#332e1b;--c-yellow-bold:#ddb30e;
+  --c-lime:#82b536;--c-lime-bg:#28311b;--c-lime-bold:#94c748;
+  --c-green:#2abb7f;--c-green-bg:#1c3329;--c-green-bold:#4bce97;
+  --c-teal:#42b2d7;--c-teal-bg:#1e3137;--c-teal-bold:#6cc3e0;
+  --c-blue:#4688ec;--c-blue-bg:#1c2b42;--c-blue-bold:#669df1;
+  --c-purple:#bf63f3;--c-purple-bg:#35243f;--c-purple-bold:#c97cf4;
+  --c-magenta:#da62ac;--c-magenta-bg:#3d2232;--c-magenta-bold:#e774bb;
+}
+:root[data-primary=teal]{--accent:var(--c-teal-bold)}:root[data-primary=purple]{--accent:var(--c-purple-bold)}
+:root[data-primary=green]{--accent:var(--c-green-bold)}:root[data-primary=magenta]{--accent:var(--c-magenta-bold)}
+:root[data-primary=orange]{--accent:var(--c-orange-bold)}:root[data-primary=gray]{--accent:var(--c-gray-bold)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.set-row.col{flex-direction:column;align-items:flex-start}
+.sw{width:34px;height:34px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:var(--press),box-shadow .15s}
+.sw:active{transform:scale(.9)}
+.sw.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--s)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:400 var(--t-body)/1.6 IRANSans,Vazirmatn,system-ui,sans-serif;min-height:100dvh;overscroll-behavior-y:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.app{max-width:560px;margin:0 auto;padding:0 var(--s-4) calc(170px + var(--sab))}
+.num{white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:calc(10px + var(--sat)) 16px 10px;
+  background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.title{font-size:var(--t-title);font-weight:800;line-height:1.2;margin:0}
+.month{display:flex;align-items:center;gap:2px}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:var(--press),background .1s}
+.icon-btn:active{transform:scale(.9);background:var(--fill)}
+.icon-btn[disabled]{color:var(--ter);pointer-events:none}
+.sync{display:flex;align-items:center;gap:6px;min-width:150px;justify-content:flex-end;white-space:nowrap;font-size:var(--t-cap);color:var(--sec);padding:6px 10px;border-radius:var(--r-pill);transition:var(--press)}
+.sync:active{transform:scale(.95);background:var(--fill)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.dot.busy{background:var(--accent);animation:pulse 1s ease-in-out infinite}
+.dot.off{background:var(--ter)} .dot.err{background:var(--red)}
+@keyframes pulse{50%{opacity:.3}}
+
+/* cards */
+.card{background:var(--card);border-radius:var(--r-lg);padding:var(--s-4);margin-top:var(--s-3);box-shadow:var(--shadow)}
+.label{font-size:var(--t-cap);color:var(--sec);margin:0 0 6px}
+.section{font-size:var(--t-cap);color:var(--sec);margin:22px 4px -6px}
+.big{font-size:var(--t-big);font-weight:800;line-height:1.25}
+.unit{font-size:var(--t-sub);font-weight:500;color:var(--sec);margin-inline-start:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
+.row + .row{border-top:.5px solid var(--sep)}
+.row .k{display:flex;align-items:center;gap:10px;min-width:0}
+.row .v{font-weight:600;white-space:nowrap}
+.who{width:10px;height:10px;border-radius:50%;flex:none}
+.who.h{background:var(--h)} .who.k{background:var(--k)}
+.muted{color:var(--sec)}
+.small{font-size:var(--t-cap)}
+.banner{background:var(--accent);color:var(--on-accent);border-radius:var(--r-lg);padding:14px 16px;margin-top:14px;font-weight:600}
+.split{display:flex;height:8px;border-radius:var(--r-pill);overflow:hidden;background:var(--fill);margin:12px 0 4px}
+.split i{display:block;height:100%}
+.split .h{background:var(--h)} .split .k{background:var(--k)}
+.legend{display:flex;justify-content:space-between;font-size:var(--t-cap);color:var(--sec)}
+.bar{height:6px;border-radius:var(--r-pill);background:var(--fill);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill)}
+.bar i.over{background:var(--red)}
+.settle .v{font-size:var(--t-num);font-weight:800}
+.transfer{margin-top:4px;padding:12px;border-radius:var(--r-md);background:var(--fill);font-weight:600;display:flex;align-items:center;gap:8px}
+.filter{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.cat-v{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.cat-v span{font-size:var(--t-cap);color:var(--sec)}
+.chg{font-size:var(--t-cap);font-weight:600;color:var(--sec)}
+.chg.up{color:var(--red)} .chg.down{color:var(--green)} .chg.new{color:var(--accent)}
+/* stats */
+.hero-k{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap}
+.delta{display:inline-flex;align-items:center;gap:2px;font-size:var(--t-cap);font-weight:700;padding:3px 9px 3px 7px;border-radius:var(--r-pill);white-space:nowrap}
+.delta.up{color:var(--red);background:var(--c-red-bg)}
+.delta.down{color:var(--green);background:var(--c-green-bg)}
+.delta.flat,.delta.new{color:var(--sec);background:var(--fill)}
+.strip{display:flex;height:12px;gap:2px;border-radius:var(--r-pill);overflow:hidden;margin:var(--s-4) 0 var(--s-2)}
+.strip i{display:block;height:100%;background:var(--c);min-width:3px}
+.strip-l{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-cap);color:var(--sec)}
+.strip-l span{display:inline-flex;align-items:center;gap:5px}
+.strip-l span::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--c)}
+.tip{display:flex;gap:var(--s-3);align-items:flex-start;padding:10px 0}
+.tip + .tip{border-top:.5px solid var(--sep)}
+.tip .ci{width:30px;height:30px;border-radius:9px}
+.tip p{margin:0;line-height:1.75}
+.pace{position:relative;height:150px;margin-top:var(--s-3)}
+.pace svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pace .now{position:absolute;width:10px;height:10px;margin:-5px -5px 0 0;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--card)}
+.legend2{display:flex;gap:16px;font-size:var(--t-cap);color:var(--sec);margin-top:var(--s-2)}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 .solid::before,.legend2 .dash::before{content:"";width:16px;height:0;border-top:2.5px solid var(--accent);border-radius:2px}
+.legend2 .dash::before{border-top:2px dashed var(--sec)}
+.cat-row{gap:var(--s-3)}
+.item.cat-row .t b{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.item.cat-row .t b span{display:inline;font-size:inherit;color:inherit}
+.item.cat-row .t b .num{font-weight:700}
+.item.cat-row .t .meter{display:block;height:6px;border-radius:var(--r-pill);background:var(--fill);margin:7px 0 5px;overflow:hidden}
+.item.cat-row .t .meter i{display:block;height:100%;border-radius:var(--r-pill);background:var(--c)}
+.item.cat-row .t .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:visible}
+.item .t .delta{display:inline-flex;padding:2px 8px 2px 6px;font-size:12px}
+.item .t .delta.up{color:var(--red)}.item .t .delta.down{color:var(--green)}
+.item .t .meta > span:first-child{display:inline}
+.days{position:relative;display:flex;align-items:flex-end;gap:2px;height:120px;padding-top:4px}
+.days i{flex:1;min-width:0;background:var(--accent);border-radius:3px 3px 1px 1px;opacity:.9}
+.days i.peak{background:var(--c-orange);opacity:1}
+.days i.future{background:var(--fill2);opacity:1}
+.days .avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--sec);opacity:.7}
+.days .avg span{position:absolute;inset-inline-end:0;top:-20px;font-size:11px;color:var(--sec);background:var(--card);padding:0 4px;border-radius:4px}
+.days-axis{display:flex;justify-content:space-between;font-size:var(--t-cap);color:var(--sec);margin:6px 0 4px}
+.cmp{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:var(--t-sub);margin-top:var(--s-3)}
+.cmp i{display:block;height:10px;border-radius:var(--r-pill);background:var(--c)}
+.cmp i.was{background:var(--fill2)}
+.sheet-cat{display:flex;align-items:center;gap:var(--s-3)}
+.empty{text-align:center;color:var(--sec);padding:56px 20px}
+
+/* list */
+.day{font-size:var(--t-cap);color:var(--sec);margin:20px 4px 6px}
+.list{background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;text-align:start;transition:background .1s}
+.item:active{background:var(--fill)}
+.item + .item{box-shadow:inset 0 .5px 0 var(--sep)}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:600}
+.item .t span{display:block;font-size:var(--t-cap);color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .a{font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.a.in{color:var(--green)}
+.ci{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c);background:var(--cb,color-mix(in srgb,var(--c) 14%,transparent))}
+.ci svg{width:20px;height:20px}
+.ci.sm{width:30px;height:30px;border-radius:9px}.ci.sm svg{width:17px;height:17px}
+.ini{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;vertical-align:-3px;margin-inline-end:4px}
+.ini.h{background:var(--h)}.ini.k{background:var(--k)}
+.item .t .ini{display:inline-grid;color:#fff;font-size:11px;overflow:visible}
+.item .t .tag{display:inline;font-size:var(--t-cap);padding:1px 7px;vertical-align:2px;border-radius:var(--r-pill);background:var(--fill);color:var(--sec);margin-inline-start:6px;font-weight:500}
+
+/* tab bar */
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;
+  background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 -.5px 0 var(--sep);padding:var(--s-2) 0 calc(6px + var(--sab));flex-direction:column;align-items:center}
+.tabs-in{display:flex;width:100%;max-width:560px;align-items:center}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:var(--t-cap);color:var(--sec);padding:4px 0;transition:var(--press)}
+.tab:active{transform:scale(.92)}
+.tab.on{color:var(--accent)}
+.tab.on svg *{stroke-width:2}
+.adds{display:flex;gap:var(--s-2);width:100%;max-width:560px;padding:var(--s-1) var(--s-4) var(--s-2)}
+.add{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:var(--r-md);font-weight:700;font-size:var(--t-head);transition:var(--press)}
+.add:active{transform:scale(.94)}
+.add.out{background:var(--accent);color:var(--on-accent)}
+.add.in{background:color-mix(in srgb,var(--accent) 13%,var(--card));color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* controls */
+.seg{display:flex;background:var(--fill);border-radius:var(--r-sm);padding:2px;position:relative}
+.seg button{flex:1;padding:7px 4px;border-radius:var(--r-sm);font-size:var(--t-sub);font-weight:500;transition:background .18s,box-shadow .18s,transform .1s ease-out}
+.seg button:active{transform:scale(.97)}
+.seg button.on{background:var(--seg-on);box-shadow:var(--sh-seg);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.chip{padding:7px 14px;border-radius:var(--r-pill);background:var(--fill);font-size:var(--t-sub);transition:var(--press),background .15s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.chip .x{margin-inline-start:6px;opacity:.55}
+.field{display:block;width:100%;background:var(--fill);border:0;border-radius:var(--r-md);padding:12px 14px;outline:none;font-size:var(--t-body)}
+.field:focus{box-shadow:0 0 0 2px var(--accent) inset}
+textarea.field{resize:none;min-height:96px;line-height:1.7}
+.ltr{direction:ltr;text-align:left}
+.btn{display:block;width:100%;padding:14px;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:var(--t-head);transition:var(--press),opacity .1s}
+.btn:active{transform:scale(.97);opacity:.85}
+.btn.ghost{background:var(--fill);color:var(--accent)}
+.btn.danger{background:none;color:var(--red);font-weight:600}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.stack > * + *{margin-top:var(--s-4)}
+.hint{font-size:var(--t-cap);color:var(--sec);margin:6px 4px 0;line-height:1.7}
+.err{color:var(--red)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.set-row + .set-row{border-top:.5px solid var(--sep)}
+.set-row input{width:130px;text-align:center;background:var(--fill);border:0;border-radius:var(--r-sm);padding:8px;outline:none;font-weight:600}
+.set-row input:focus{box-shadow:0 0 0 2px var(--accent) inset}
+
+/* sheet */
+#scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;z-index:20}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;z-index:21;background:var(--bg);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:94dvh;display:flex;flex-direction:column;transform:translateY(110%);
+  box-shadow:var(--sh-sheet);visibility:hidden}
+.grab{padding:8px 0 4px;touch-action:none;cursor:grab;flex:none}
+.grab::before{content:"";display:block;width:38px;height:5px;border-radius:var(--r-sm);background:var(--ter);margin:0 auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px;touch-action:none;flex:none}
+.sheet-head h2{font-size:var(--t-head);font-weight:700;margin:0}
+.link{color:var(--accent);font-size:var(--t-body);padding:6px 2px;transition:opacity .1s}
+.link:active{opacity:.5}
+.sheet-body{overflow:auto;padding:4px 16px calc(20px + var(--sab));overscroll-behavior:contain}
+.amount{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:14px 0 6px}
+.amount input{width:100%;border:0;background:none;outline:none;text-align:center;font-size:var(--t-hero);font-weight:800;line-height:1.2;caret-color:var(--accent)}
+.amount input::placeholder{color:var(--ter)}
+.amount-unit{text-align:center;color:var(--sec);font-size:var(--t-sub);margin-top:-4px}
+.sms-ok{font-size:var(--t-cap);color:var(--green);margin:6px 4px 0}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(128px + var(--sab));transform:translate(-50%,20px);opacity:0;z-index:30;
+  background:var(--toast-bg);color:var(--toast-ink);border-radius:var(--r-md);padding:10px 12px 10px 16px;display:flex;align-items:center;gap:14px;
+  font-size:var(--t-sub);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{color:var(--accent);font-weight:700}
+
+.setup{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.logo{width:72px;height:72px;border-radius:var(--r-lg);margin-bottom:16px}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+@media (prefers-reduced-transparency:reduce){.top,.tabs{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs" hidden></nav>
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true">
+  <div class="grab" id="grab"></div>
+  <div class="sheet-head" id="sheetHead"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- basics ---------- */
+const $ = s => document.querySelector(s);
+const NAMES = {h:'هانیه', k:'کاوه'};
+const OTHER = {h:'k', k:'h'};
+const JM = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normDigits = s => String(s ?? '').replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
+const toNum = s => { const n = parseInt(normDigits(s).replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; };
+const fa = n => Math.round(n).toLocaleString('fa-IR');
+const faN = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Jalali dates (via the browser's Persian calendar) ---------- */
+const JF = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', {year:'numeric', month:'numeric', day:'numeric'});
+function J(date){ const o = {}; for (const p of JF.formatToParts(date)) if (p.type !== 'literal') o[p.type] = +normDigits(p.value); return {y:o.year, m:o.month, d:o.day}; }
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const todayIso = () => iso(new Date());
+const keyOf = j => `${j.y}-${j.m}`;
+const monthKey = s => keyOf(J(fromIso(s)));
+function monthInfo(ref){
+  const j = J(ref); let first = new Date(ref), last = new Date(ref);
+  while (J(addDays(first, -1)).m === j.m) first = addDays(first, -1);
+  while (J(addDays(last, 1)).m === j.m) last = addDays(last, 1);
+  return {y:j.y, m:j.m, key:keyOf(j), first, last, name:`${JM[j.m - 1]} ${faN(j.y)}`};
+}
+function jalaliToIso(y, m, d){
+  const t = J(new Date());
+  if (y < 100) y += 1400;
+  let guess = addDays(new Date(), -Math.round((t.y - y) * 365.2422 + (t.m - m) * 30.44 + (t.d - d)));
+  for (let i = 0; i <= 40; i++) for (const s of [i, -i]) {
+    const c = addDays(guess, s), jc = J(c);
+    if (jc.y === y && jc.m === m && jc.d === d) return iso(c);
+  }
+  return null;
+}
+function dayLabel(s){
+  const d = fromIso(s), j = J(d), t = todayIso();
+  if (s === t) return 'امروز';
+  if (s === iso(addDays(new Date(), -1))) return 'دیروز';
+  return `${WD[d.getDay()]} ${faN(j.d)} ${JM[j.m - 1]}`;
+}
+
+/* ---------- data ---------- */
+function defaultData(){
+  return {v:1, settings:{
+    pocketPct:5, savingsPct:10, rent:0,
+    expenseCats:['خوراک','خرید خونه','قبوض','ماشین','رفت‌وآمد','بیرون رفتن','سلامت','پوشاک','هدیه','سایر'],
+    incomeCats:['حقوق','پروژه','اسنپ','سایر'],
+    updatedAt:0}, entries:[]};
+}
+let data = LS.get('hamjeeb.data', null) || defaultData();
+let cfg = LS.get('hamjeeb.cfg', null);           // {me, repo, token, local}
+let dirty = LS.get('hamjeeb.dirty', false);
+const S = () => data.settings;
+function persist(){ LS.set('hamjeeb.data', data); LS.set('hamjeeb.dirty', dirty); }
+function touch(){ dirty = true; persist(); scheduleSync(); }
+const live = () => data.entries.filter(e => !e.deleted && (e.type === 'income' || e.shared || e.createdBy === cfg?.me));
+
+/* ---------- month-end math ---------- */
+function compute(key){
+  const inc = {h:0, k:0}, paid = {h:0, k:0}; let mine = 0;
+  for (const e of live()) {
+    if (monthKey(e.date) !== key) continue;
+    if (e.type === 'income') inc[e.person] += e.amount;
+    else if (e.shared) paid[e.person] += e.amount;
+    else mine += e.amount;
+  }
+  const T = inc.h + inc.k, rent = +S().rent || 0;
+  const sharedTotal = paid.h + paid.k + rent;
+  const ratioH = T > 0 ? inc.h / T : 0.5;
+  const fair = {h:sharedTotal * ratioH, k:sharedTotal * (1 - ratioH)};
+  const owe = {h:fair.h - paid.h, k:fair.k - paid.k};           // owe.h + owe.k === rent
+  let rentPay = {...owe}, transfer = null;
+  if (owe.h < 0) { rentPay = {h:0, k:rent}; transfer = {from:'k', to:'h', amount:-owe.h}; }
+  else if (owe.k < 0) { rentPay = {h:rent, k:0}; transfer = {from:'h', to:'k', amount:-owe.k}; }
+  // round money to whole thousands; Kaveh's share absorbs the rounding so the two still add up to the rent
+  const r1k = n => Math.round(n / 1000) * 1000;
+  rentPay = {h:r1k(rentPay.h), k:rent - r1k(rentPay.h)};
+  if (transfer) transfer.amount = r1k(transfer.amount);
+  const pocket = T * (+S().pocketPct || 0) / 100;
+  const savings = T * (+S().savingsPct || 0) / 100;
+  const budget = Math.max(0, T - 2 * pocket - savings);
+  return {inc, paid, mine, T, rent, sharedTotal, ratioH, fair, rentPay, transfer, pocket, savings, budget};
+}
+
+/* ---------- bank SMS ---------- */
+function parseSMS(raw){
+  const t = normDigits(raw).replace(/٬|،/g, ',');
+  const lines = t.split(/\n|\r/).map(l => l.trim()).filter(Boolean);
+  const OUT = /برداشت|خرید|کسر|پرداخت|انتقال\s*از|برداشت\s*از/;
+  const IN = /واریز|سود|افزایش|انتقال\s*به\s*حساب|دریافت/;
+  const BAL = /مانده|موجودی|مانده\s*حساب/;
+  let type = null, amount = 0;
+  const numIn = l => { const m = l.replace(/(\d),(?=\d{3})/g, '$1').match(/[-+]?\s*\d{4,}[-+]?/); return m ? m[0] : null; };
+  for (const l of lines) {
+    if (BAL.test(l)) continue;
+    const n = numIn(l); if (!n) continue;
+    if (/^-|-$/.test(n.trim()) || OUT.test(l)) { type = type || 'expense'; amount = toNum(n); break; }
+    if (/^\+|\+$/.test(n.trim()) || IN.test(l)) { type = type || 'income'; amount = toNum(n); break; }
+    if (!amount && /مبلغ/.test(l)) amount = toNum(n);
+  }
+  if (!type) type = OUT.test(t) ? 'expense' : IN.test(t) ? 'income' : null;
+  if (amount && !/تومان/.test(t)) amount = Math.round(amount / 10);   // bank SMS are in rials
+  let date = null;
+  const dm = t.match(/(\d{2,4})\/(\d{1,2})\/(\d{1,2})/);
+  if (dm) date = jalaliToIso(+dm[1], +dm[2], +dm[3]);
+  const cat = type === 'income' && /اسنپ|snapp/i.test(t) ? 'اسنپ' : null;
+  return {type, amount, date, cat};
+}
+
+/* ---------- GitHub sync ---------- */
+const FILE = 'data.json';
+let syncState = 'ok', syncTimer = null, syncing = false, syncMsg = '';
+const b64enc = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function gh(path, opts = {}){
+  const r = await fetch(`https://api.github.com/repos/${cfg.repo}/${path}`, {
+    ...opts, cache:'no-store',
+    headers:{'Authorization':`Bearer ${cfg.token}`, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(opts.headers || {})}
+  });
+  return r;
+}
+async function pull(){
+  const r = await gh(`contents/${FILE}`);
+  if (r.status === 404) return {data:null, sha:null};
+  if (!r.ok) throw new Error('http ' + r.status);
+  const j = await r.json();
+  let content = j.content;
+  if (!content) { const b = await gh(`git/blobs/${j.sha}`); content = (await b.json()).content; }  // files over 1 MB
+  return {data:JSON.parse(b64dec(content)), sha:j.sha};
+}
+function merge(a, b){
+  if (!b) return a;
+  const map = new Map();
+  for (const e of [...b.entries, ...a.entries]) { const o = map.get(e.id); if (!o || (e.updatedAt || 0) > (o.updatedAt || 0)) map.set(e.id, e); }
+  const settings = (a.settings.updatedAt || 0) >= (b.settings.updatedAt || 0) ? a.settings : b.settings;
+  return {v:1, settings, entries:[...map.values()].sort((x, y) => (x.date + x.id).localeCompare(y.date + y.id))};
+}
+async function sync(){
+  if (!cfg || cfg.local || syncing) return;
+  syncing = true; setSync('busy');
+  try {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const remote = await pull();
+      const merged = merge(data, remote.data);
+      const same = remote.data && JSON.stringify(merged) === JSON.stringify(remote.data);
+      if (same) { data = merged; dirty = false; persist(); setSync('ok'); render(); return; }
+      const r = await gh(`contents/${FILE}`, {method:'PUT', body:JSON.stringify({
+        message:`${NAMES[cfg.me]} · ${new Date().toISOString()}`, content:b64enc(JSON.stringify(merged)), ...(remote.sha ? {sha:remote.sha} : {})
+      })});
+      if (r.ok) { data = merged; dirty = false; persist(); setSync('ok'); render(); return; }
+      if (r.status === 401 || r.status === 403) { syncMsg = 'توکن قبول نشد، از تنظیمات دوباره وصل شو'; throw new Error('auth'); }
+      if (r.status !== 409 && r.status !== 422) throw new Error('http ' + r.status);
+    }
+    throw new Error('conflict');
+  } catch (e) {
+    setSync(navigator.onLine === false || e instanceof TypeError ? 'off' : 'err');
+  } finally { syncing = false; }
+}
+function scheduleSync(){ clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1200); }
+function setSync(s){ syncState = s; const el = $('#syncPill'); if (el) el.outerHTML = syncPill(); }
+function syncPill(){
+  if (!cfg || cfg.local) return `<span id="syncPill" class="sync"><span class="dot off"></span>فقط روی این گوشی</span>`;
+  const t = {ok:dirty ? 'هنوز نفرستاده' : 'همگام', busy:'در حال همگام‌سازی', off:'آفلاین، بعداً خودش می‌فرسته', err:syncMsg || 'همگام نشد، دوباره بزن'}[syncState];
+  const c = {ok:dirty ? 'off' : '', busy:'busy', off:'off', err:'err'}[syncState];
+  return `<button id="syncPill" class="sync" data-act="sync"><span class="dot ${c}"></span>${t}</button>`;
+}
+
+/* ---------- icons ---------- */
+const ic = {  // Hugeicons (free set, MIT)
+  prev:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>',
+  next:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4V20M20 12H4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>',
+  minus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12L4 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>',
+  home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 2V6M8 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 10H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+  list:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5L20 5.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M8 12.5L20 12.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M8 19.5L20 19.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M4.375 5.5H4.25M4.5 5.5C4.5 5.63807 4.38807 5.75 4.25 5.75C4.11193 5.75 4 5.63807 4 5.5C4 5.36193 4.11193 5.25 4.25 5.25C4.38807 5.25 4.5 5.36193 4.5 5.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4.375 12.5H4.25M4.5 12.5C4.5 12.6381 4.38807 12.75 4.25 12.75C4.11193 12.75 4 12.6381 4 12.5C4 12.3619 4.11193 12.25 4.25 12.25C4.38807 12.25 4.5 12.3619 4.5 12.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4.375 19.5H4.25M4.5 19.5C4.5 19.6381 4.38807 19.75 4.25 19.75C4.11193 19.75 4 19.6381 4 19.5C4 19.3619 4.11193 19.25 4.25 19.25C4.38807 19.25 4.5 19.3619 4.5 19.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+  chart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21H10C6.70017 21 5.05025 21 4.02513 19.9749C3 18.9497 3 17.2998 3 14V3" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M13 10L13 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M18 13L18 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8 13L8 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M21 7.98693C19.16 7.98693 17.1922 8.24252 15.8771 6.49346C14.3798 4.50218 11.6202 4.50218 10.1229 6.49346C8.80782 8.24252 6.84003 7.98693 5 7.98693H3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+  me:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 21.0001C19.713 17.269 16.7289 14.3151 12.995 14.0662L12 13.9999C11.6446 14.0096 11.3134 14.0225 11.0008 14.0378C7.3 14.2192 4.28417 17.3057 4 21.0001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="12" cy="6.99988" r="4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+  gear:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.95631 10.5829L3.03254 9.07084C2.74505 8.60024 2.7389 8.00978 3.01652 7.5333L3.63533 6.47124C3.90953 6.00064 4.41721 5.71571 4.96162 5.7269L6.69131 5.76245C6.92616 5.76728 7.15379 5.68727 7.34333 5.54846C7.79531 5.21745 8.28334 4.93276 8.80042 4.70139C9.01191 4.60675 9.19222 4.45165 9.30469 4.24903L10.1203 2.77965C10.3847 2.30328 10.8865 2.00781 11.4312 2.00781H12.6937C13.2384 2.00781 13.7403 2.30329 14.0047 2.77966L14.8202 4.24902C14.9327 4.45165 15.113 4.60675 15.3245 4.70139C15.8416 4.93274 16.3296 5.2174 16.7815 5.54838C16.9711 5.68718 17.1987 5.76718 17.4336 5.76235L19.1634 5.72676C19.7078 5.71557 20.2155 6.00049 20.4897 6.47111L21.1085 7.53314C21.3862 8.00963 21.38 8.60009 21.0925 9.07068L20.1687 10.5828C20.0481 10.7803 20.002 11.0134 20.0235 11.2439C20.0707 11.7486 20.0707 12.267 20.0235 12.7717C20.002 13.0022 20.0481 13.2353 20.1687 13.4329L21.0924 14.9448C21.3799 15.4154 21.3861 16.0058 21.1084 16.4823L20.4896 17.5444C20.2154 18.015 19.7077 18.2999 19.1633 18.2887L17.4338 18.2531C17.1989 18.2483 16.9713 18.3283 16.7817 18.4671C16.3297 18.7982 15.8416 19.0829 15.3245 19.3142C15.113 19.4089 14.9327 19.564 14.8202 19.7666L14.0047 21.236C13.7403 21.7123 13.2384 22.0078 12.6937 22.0078H11.4312C10.8866 22.0078 10.3847 21.7123 10.1203 21.236L9.30468 19.7665C9.19222 19.5639 9.01191 19.4088 8.80042 19.3142C8.28329 19.0828 7.79519 18.798 7.34316 18.467C7.15362 18.3282 6.92597 18.2482 6.69111 18.253L4.96175 18.2886C4.41733 18.2998 3.90963 18.0148 3.63543 17.5442L3.01663 16.4822C2.739 16.0057 2.74515 15.4152 3.03264 14.9446L3.95631 13.4327C4.07699 13.2351 4.12309 13.002 4.10154 12.7715C4.05437 12.267 4.05438 11.7486 4.10154 11.244C4.12308 11.0135 4.07699 10.7805 3.95631 10.5829Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12.0625" cy="12.0078" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg>',
+  arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 12.002H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>',
+  spark:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>',
+  up:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>',
+  down:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 17.3497C9 17.3497 15.9383 17.8924 16.9154 16.9154C17.8924 15.9383 17.3496 9 17.3496 9M16.5 16.5L6.5 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>',
+};
+const CI = {  // category icons, Hugeicons
+  basket:'<path d="M8 7H16C17.8856 7 18.8284 7 19.4142 7.58579C20 8.17157 20 9.11438 20 11V15C20 18.2998 20 19.9497 18.9749 20.9749C17.9497 22 16.2998 22 13 22H11C7.70017 22 6.05025 22 5.02513 20.9749C4 19.9497 4 18.2998 4 15V11C4 9.11438 4 8.17157 4.58579 7.58579C5.17157 7 6.11438 7 8 7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M16 9.5C16 5.63401 14.2091 2 12 2C9.79086 2 8 5.63401 8 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  home2:'<path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  bill:'<path d="M4 18.6458V8.05426C4 5.20025 4 3.77325 4.87868 2.88663C5.75736 2 7.17157 2 10 2H14C16.8284 2 18.2426 2 19.1213 2.88663C20 3.77325 20 5.20025 20 8.05426V18.6458C20 20.1575 20 20.9133 19.538 21.2108C18.7831 21.6971 17.6161 20.6774 17.0291 20.3073C16.5441 20.0014 16.3017 19.8485 16.0325 19.8397C15.7417 19.8301 15.4949 19.9768 14.9709 20.3073L13.06 21.5124C12.5445 21.8374 12.2868 22 12 22C11.7132 22 11.4555 21.8374 10.94 21.5124L9.02913 20.3073C8.54415 20.0014 8.30166 19.8485 8.03253 19.8397C7.74172 19.8301 7.49493 19.9768 6.97087 20.3073C6.38395 20.6774 5.21687 21.6971 4.46195 21.2108C4 20.9133 4 20.1575 4 18.6458Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M11 11H8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M14 7L8 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  car:'<path d="M2.5 12L4.5 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M21.5 12.5L19.5 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8 17.5L8.24567 16.8858C8.61101 15.9725 8.79368 15.5158 9.17461 15.2579C9.55553 15 10.0474 15 11.0311 15H12.9689C13.9526 15 14.4445 15 14.8254 15.2579C15.2063 15.5158 15.389 15.9725 15.7543 16.8858L16 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M2 17V19.882C2 20.2607 2.24075 20.607 2.62188 20.7764C2.86918 20.8863 3.10538 21 3.39058 21H5.10942C5.39462 21 5.63082 20.8863 5.87812 20.7764C6.25925 20.607 6.5 20.2607 6.5 19.882V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M17.5 18V19.882C17.5 20.2607 17.7408 20.607 18.1219 20.7764C18.3692 20.8863 18.6054 21 18.8906 21H20.6094C20.8946 21 21.1308 20.8863 21.3781 20.7764C21.7592 20.607 22 20.2607 22 19.882V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M20 8.5L21 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M4 8.5L3 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M4.5 9L5.5883 5.73509C6.02832 4.41505 6.24832 3.75503 6.7721 3.37752C7.29587 3 7.99159 3 9.38304 3H14.617C16.0084 3 16.7041 3 17.2279 3.37752C17.7517 3.75503 17.9717 4.41505 18.4117 5.73509L19.5 9" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M4.5 9H19.5C20.4572 10.0135 22 11.4249 22 12.9996V16.4702C22 17.0407 21.6205 17.5208 21.1168 17.5875L18 18H6L2.88316 17.5875C2.37955 17.5208 2 17.0407 2 16.4702V12.9996C2 11.4249 3.54279 10.0135 4.5 9Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/>',
+  taxi:'<path d="M2.5 13L4.5 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M21.5 13.5L19.5 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8 18.5L8.24567 17.8858C8.61101 16.9725 8.79368 16.5158 9.17461 16.2579C9.55553 16 10.0474 16 11.0311 16H12.9689C13.9526 16 14.4445 16 14.8254 16.2579C15.2063 16.5158 15.389 16.9725 15.7543 17.8858L16 18.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M2 18V20.882C2 21.2607 2.24075 21.607 2.62188 21.7764C2.86918 21.8863 3.10538 22 3.39058 22H5.10942C5.39462 22 5.63082 21.8863 5.87812 21.7764C6.25925 21.607 6.5 21.2607 6.5 20.882V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M17.5 19V20.882C17.5 21.2607 17.7408 21.607 18.1219 21.7764C18.3692 21.8863 18.6054 22 18.8906 22H20.6094C20.8946 22 21.1308 21.8863 21.3781 21.7764C21.7592 21.607 22 21.2607 22 20.882V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M20 9.5L21 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M4 9.5L3 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M4.5 10.5L5.5883 7.23509C6.02832 5.91505 6.24832 5.25503 6.7721 4.87752C7.29587 4.5 7.99159 4.5 9.38304 4.5H14.617C16.0084 4.5 16.7041 4.5 17.2279 4.87752C17.7517 5.25503 17.9717 5.91505 18.4117 7.23509L19.5 10.5" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M15.5 4.5C15.2598 3.29343 15.1397 2.69013 14.8538 2.34507C14.5679 2 14.1881 2 13.4285 2H10.5715C9.8119 2 9.43212 2 9.14621 2.34507C8.86029 2.69013 8.74019 3.29342 8.5 4.5" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M4.5 10.5H19.5C20.4572 11.4572 22 12.7902 22 14.2774V17.5552C22 18.094 21.6205 18.5474 21.1168 18.6104L18 19H6L2.88316 18.6104C2.37955 18.5474 2 18.094 2 17.5552V14.2774C2 12.7902 3.54279 11.4572 4.5 10.5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/>',
+  coffee:'<path d="M5 7L6.7602 17.4048C7.06616 19.2134 7.21914 20.1177 7.76007 20.7417C9.21438 22.4194 14.7856 22.4194 16.2399 20.7417C16.7809 20.1177 16.9338 19.2134 17.2398 17.4048L19 7" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M5 7L5.74278 5.2876C6.35168 3.88385 6.65613 3.18197 7.29101 2.7856C8.88049 1.79324 14.9452 1.68444 16.709 2.7856C17.3439 3.18197 17.6483 3.88385 18.2572 5.2876L19 7" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M4 7H20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><ellipse cx="12" cy="14.5" rx="2" ry="2.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>',
+  cig:'<path d="M18 19H4C3.53501 19 3.30252 19 3.11177 18.9489C2.59413 18.8102 2.18981 18.4059 2.05111 17.8882C2 17.6975 2 17.465 2 17C2 16.535 2 16.3025 2.05111 16.1118C2.18981 15.5941 2.59413 15.1898 3.11177 15.0511C3.30252 15 3.53501 15 4 15H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M21 19C21.4656 18.8577 21.8293 18.4427 21.954 17.9115C22 17.7158 22 17.4772 22 17C22 16.5228 22 16.2842 21.954 16.0885C21.8293 15.5573 21.4656 15.1423 21 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M22 12V11C22 9.11438 22 8.17157 21.4142 7.58579C20.8284 7 19.8856 7 18 7H15C13.8954 7 13 6.10457 13 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M15 10H17C17.465 10 17.6975 10 17.8882 10.0511C18.4059 10.1898 18.8102 10.5941 18.9489 11.1118C19 11.3025 19 11.535 19 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M7 15V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  card:'<path d="M10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M2.5 9H21.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M14 15L18 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  med:'<path d="M4 14H6.39482C6.68897 14 6.97908 14.0663 7.24217 14.1936L9.28415 15.1816C9.54724 15.3089 9.83735 15.3751 10.1315 15.3751H11.1741C12.1825 15.3751 13 16.1662 13 17.142C13 17.1814 12.973 17.2161 12.9338 17.2269L10.3929 17.9295C9.93707 18.0555 9.449 18.0116 9.025 17.8064L6.84211 16.7503" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M13 16.5L17.5928 15.0889C18.407 14.8352 19.2871 15.136 19.7971 15.8423C20.1659 16.3529 20.0157 17.0842 19.4785 17.3942L11.9629 21.7305C11.4849 22.0063 10.9209 22.0736 10.3952 21.9176L4 20.0199" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M17.3294 4.50042C18.7099 6.89148 17.8906 9.94892 15.4996 11.3294C13.1085 12.7099 10.0511 11.8906 8.6706 9.49958M17.3294 4.50042C15.9489 2.10935 12.8915 1.29011 10.5004 2.6706C8.10935 4.05108 7.29011 7.10852 8.6706 9.49958M17.3294 4.50042L8.6706 9.49958" stroke="currentColor" stroke-width="1.7"/>',
+  shirt:'<path d="M5.99756 12V17.6841C5.99756 19.4952 5.99756 20.4008 6.58285 20.9635C7.24789 21.6028 9.6154 21.9785 11.9925 21.9991C14.3085 22.0192 16.6337 21.7022 17.4021 20.9635C17.9874 20.4008 17.9874 19.4952 17.9874 17.6841V12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M5.72228 14.022C4.8566 13.7083 3.22971 13.4394 2.49588 12.7032C1.48592 11.69 2.13864 10.3201 3.37707 7.73891C3.93449 6.5771 5.00094 5.72243 6.24362 5.38452C6.41238 5.33863 6.55884 5.23314 6.65592 5.08755L7.93933 3.08867C7.97639 3.03309 8.02343 2.98533 8.08061 2.95084C8.65909 2.60195 10.0921 1.99998 11.9925 1.99998C13.8929 1.99998 15.2321 2.60195 15.8105 2.95084C15.8677 2.98533 15.9148 3.03309 15.9518 3.08867L17.2721 5.0687C17.3692 5.21429 17.5156 5.31978 17.6844 5.36567C18.9271 5.70358 19.9451 6.45012 20.5026 7.61193C21.8937 10.1413 22.5105 11.6707 21.5005 12.6839C20.7667 13.4201 19.1174 13.7116 18.2517 14.0253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M6.50098 5.49998L10.7345 8.79261C11.3409 9.26419 11.644 9.49998 12.001 9.49998C12.358 9.49998 12.6611 9.26419 13.2675 8.79261L17.501 5.49998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M9.50098 2.99998L11.001 8.99998M14.501 2.99998L13.001 8.99998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  gift:'<path d="M4 11V15C4 18.2998 4 19.9497 5.02513 20.9749C6.05025 22 7.70017 22 11 22H13C16.2998 22 17.9497 22 18.9749 20.9749C20 19.9497 20 18.2998 20 15V11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M3 9C3 8.25231 3 7.87846 3.20096 7.6C3.33261 7.41758 3.52197 7.26609 3.75 7.16077C4.09808 7 4.56538 7 5.5 7H18.5C19.4346 7 19.9019 7 20.25 7.16077C20.478 7.26609 20.6674 7.41758 20.799 7.6C21 7.87846 21 8.25231 21 9C21 9.74769 21 10.1215 20.799 10.4C20.6674 10.5824 20.478 10.7339 20.25 10.8392C19.9019 11 19.4346 11 18.5 11H5.5C4.56538 11 4.09808 11 3.75 10.8392C3.52197 10.7339 3.33261 10.5824 3.20096 10.4C3 10.1215 3 9.74769 3 9Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M6 3.78571C6 2.79949 6.79949 2 7.78571 2H8.14286C10.2731 2 12 3.7269 12 5.85714V7H9.21429C7.43908 7 6 5.56091 6 3.78571Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M18 3.78571C18 2.79949 17.2005 2 16.2143 2H15.8571C13.7269 2 12 3.7269 12 5.85714V7H14.7857C16.5609 7 18 5.56091 18 3.78571Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/><path d="M12 11L12 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  tag:'<path d="M8 2H9.01472C10.241 2 10.8541 2 11.4054 2.22836C11.9567 2.45672 12.3903 2.89027 13.2574 3.75736L21.1262 11.6263C21.6841 12.1867 21.9982 12.9449 22 13.7357L22 13.75L22 13.7643C21.9982 14.5551 21.6841 15.3133 21.1262 15.8737L15.8737 21.1262C15.3133 21.6841 14.5551 21.9982 13.7643 22L13.75 22L13.7357 22C12.9449 21.9982 12.1867 21.6841 11.6263 21.1262L3.75736 13.2574C2.89027 12.3903 2.45672 11.9567 2.22836 11.4054C2 10.8541 2 10.241 2 9.01472V8C2 5.17157 2 3.75736 2.87868 2.87868C3.75736 2 5.17157 2 8 2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M7.5 7.25V7.5M8 7.5C8 7.77614 7.77614 8 7.5 8C7.22386 8 7 7.77614 7 7.5C7 7.22386 7.22386 7 7.5 7C7.77614 7 8 7.22386 8 7.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  brief:'<path d="M2.00127 8.5L1.99911 13.997C1.99782 17.2979 1.99717 18.9484 3.02235 19.974C4.04754 20.9996 5.69801 20.9996 8.99895 20.9997L15 20.9998C18.2994 20.9999 19.949 21 20.9741 19.9751C21.9992 18.9502 21.9996 17.3005 22.0002 14.0012L22.0013 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M8.49857 6.5C8.49857 5.09554 8.49857 4.39331 8.83563 3.88886C8.98154 3.67048 9.16904 3.48298 9.38743 3.33706C9.89187 3 10.5941 3 11.9986 3C13.403 3 14.1053 3 14.6097 3.33706C14.8281 3.48298 15.0156 3.67048 15.1615 3.88886C15.4986 4.39331 15.4986 5.09554 15.4986 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M3.99885 6.5L19.998 6.50016C21.1024 6.50023 21.998 7.39582 21.9981 8.5003C21.998 10.7093 20.2068 12.5005 17.9978 12.5006H5.99901C3.79005 12.5004 1.99876 10.7091 1.99866 8.50013C1.99876 7.39568 2.8944 6.50007 3.99885 6.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M9.99857 12.5V13.5C9.99857 13.965 9.99857 14.1975 10.0497 14.3882C10.1884 14.9059 10.5927 15.3102 11.1103 15.4489C11.3011 15.5 11.5336 15.5 11.9986 15.5C12.4636 15.5 12.696 15.5 12.8868 15.4489C13.4044 15.3102 13.8088 14.9059 13.9475 14.3882C13.9986 14.1975 13.9986 13.965 13.9986 13.5V12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  wallet:'<path d="M5 3H14C14.93 3 15.395 3 15.7765 3.10222C16.8117 3.37962 17.6204 4.18827 17.8978 5.22354C18 5.60504 18 6.07003 18 7H5C3.89543 7 3 6.10457 3 5C3 3.89543 3.89543 3 5 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M3 5V15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15V13C21 10.1716 21 8.75736 20.1213 7.87868C19.2426 7 17.8284 7 15 7H7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/><path d="M21 12H19C18.535 12 18.3025 12 18.1118 12.0511C17.5941 12.1898 17.1898 12.5941 17.0511 13.1118C17 13.3025 17 13.535 17 14C17 14.465 17 14.6975 17.0511 14.8882C17.1898 15.4059 17.5941 15.8102 18.1118 15.9489C18.3025 16 18.535 16 19 16H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+  coins:'<path d="M14 18C18.4183 18 22 14.4183 22 10C22 5.58172 18.4183 2 14 2C9.58172 2 6 5.58172 6 10C6 14.4183 9.58172 18 14 18Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M3.15657 11C2.42523 12.1176 2 13.4535 2 14.8888C2 18.8162 5.18378 22 9.11116 22C10.5465 22 11.8824 21.5748 13 20.8434" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/><path d="M15.7712 8.20524C15.6038 7.49883 14.906 6.84584 13.9862 6.87325M12.002 11.786C12.1174 12.537 12.9668 13.1154 13.9862 13.1318C14.2789 13.1365 14.5856 13.0949 14.8931 12.9977C16.2711 12.562 16.1709 10.9454 15.6319 10.3641C15.0928 9.78277 14.5041 9.98828 13.601 9.89315C11.603 9.68269 11.8128 7.70154 13.1337 7.08579C13.4316 6.94692 13.7183 6.88123 13.9862 6.87325M13.9862 6.87325V6.00421M13.9862 13.1318V14.0042" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
+};
+
+/* ---------- categories: colour + icon ---------- */
+const CAT_META = {   // Atlassian accent colour names
+  'ماشین':['car','blue'], 'خوراک':['basket','green'], 'سیگار':['cig','gray'], 'بیرون رفتن':['coffee','magenta'],
+  'رفت‌وآمد':['taxi','yellow'], 'خرید خونه':['home2','teal'], 'قسط و وام':['card','purple'], 'قبوض':['bill','lime'],
+  'سلامت':['med','red'], 'پوشاک':['shirt','orange'], 'هدیه':['gift','magenta'], 'سایر':['tag','gray'],
+  'حقوق':['brief','green'], 'پروژه':['coins','blue'], 'اسنپ':['taxi','yellow']
+};
+const CAT_FALLBACK = ['blue','green','magenta','yellow','purple','teal','orange','lime','red'];
+function catMeta(c){
+  let name;
+  if (CAT_META[c]) name = CAT_META[c][1];
+  else { let hsh = 0; for (const ch of String(c || '')) hsh = (hsh * 31 + ch.codePointAt(0)) >>> 0; name = CAT_FALLBACK[hsh % CAT_FALLBACK.length]; }
+  return {icon:CAT_META[c] ? CAT_META[c][0] : 'tag', color:`var(--c-${name})`, bg:`var(--c-${name}-bg)`};
+}
+function catIcon(c, cls = '', type){
+  const m = type === 'income' && !CAT_META[c] ? {icon:'wallet', color:'var(--c-green)', bg:'var(--c-green-bg)'} : catMeta(c);
+  return `<span class="ci ${cls}" style="--c:${m.color};--cb:${m.bg}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${CI[m.icon]}</svg></span>`;
+}
+const compact = n => n >= 1e6 ? `${(Math.round(n / 1e5) / 10).toLocaleString('fa-IR')} میلیون` : n >= 1e3 ? `${Math.round(n / 1e3).toLocaleString('fa-IR')} هزار` : fa(n);
+
+/* ---------- views ---------- */
+let tab = 'home', viewRef = new Date(), listCat = null;
+const app = $('#app');
+
+function render(){
+  if (!cfg) { $('#tabs').hidden = true; app.innerHTML = setupView(); return; }
+  $('#tabs').hidden = false;
+  $('#tabs').innerHTML = `<div class="adds"><button class="add out" data-act="add" data-v="expense">${ic.minus}خرج</button><button class="add in" data-act="add" data-v="income">${ic.plus}درآمد</button></div>
+    <div class="tabs-in">
+    <button class="tab ${tab === 'home' ? 'on' : ''}" data-act="tab" data-v="home">${ic.home}این ماه</button>
+    <button class="tab ${tab === 'list' ? 'on' : ''}" data-act="tab" data-v="list">${ic.list}ریز حساب</button>
+    <button class="tab ${tab === 'stats' ? 'on' : ''}" data-act="tab" data-v="stats">${ic.chart}آمار</button>
+    <button class="tab ${tab === 'me' ? 'on' : ''}" data-act="tab" data-v="me">${ic.me}شخصی</button>
+    <button class="tab ${tab === 'settings' ? 'on' : ''}" data-act="tab" data-v="settings">${ic.gear}تنظیمات</button></div>`;
+  app.innerHTML = tab === 'home' ? homeView() : tab === 'list' ? listView() : tab === 'stats' ? statsView() : tab === 'me' ? personalView() : settingsView();
+}
+
+function monthHeader(mi){
+  const isNow = mi.key === keyOf(J(new Date()));
+  return `<header class="top"><div class="top-row">
+    <div class="month">
+      <button class="icon-btn" data-act="month" data-v="-1" aria-label="ماه قبل">${ic.prev}</button>
+      <h1 class="title">${mi.name}</h1>
+      <button class="icon-btn" data-act="month" data-v="1" aria-label="ماه بعد" ${isNow ? 'disabled' : ''}>${ic.next}</button>
+    </div>${syncPill()}</div></header>${DEMO && mi.y === 1405 && mi.m === 8 ? `<p class="hint" style="text-align:center">اعداد آبان نمونه‌ان، نه واقعی.</p>` : ''}`;
+}
+
+function homeView(){
+  const mi = monthInfo(viewRef), c = compute(mi.key), today = new Date();
+  const isNow = mi.key === keyOf(J(today));
+  const daysLeft = isNow ? Math.round((mi.last - fromIso(todayIso())) / 864e5) : 0;
+  const lastDay = isNow && daysLeft === 0;
+  const over = c.sharedTotal > c.budget && c.T > 0;
+  const pct = c.budget > 0 ? Math.min(100, c.sharedTotal / c.budget * 100) : 0;
+  const settleTitle = !isNow ? 'تسویه این ماه' : lastDay ? 'تسویه امروز' : 'اگه ماه امروز تموم شه';
+  let h = monthHeader(mi);
+  if (lastDay) h += `<div class="banner">امروز آخرین روز ${JM[mi.m - 1]}ه؛ وقت تسویه‌ست.</div>`;
+
+  h += `<div class="card settle"><p class="label">${settleTitle}${isNow && !lastDay ? `، ${faN(daysLeft)} روز مونده` : ''}</p>`;
+  if (!c.rent) h += `<p class="muted small" style="margin:0">اجاره ماهانه رو توی تنظیمات بزن تا سهم هر کدوم حساب بشه.</p>`;
+  else h += ['h', 'k'].map(p => `<div class="row"><div class="k"><span class="who ${p}"></span>سهم اجاره ${NAMES[p]}</div><div class="v num">${fa(c.rentPay[p])}<span class="unit">تومان</span></div></div>`).join('');
+  if (c.transfer) h += `<div class="transfer"><span class="who ${c.transfer.from}"></span>${NAMES[c.transfer.from]} ${ic.arrow} ${NAMES[c.transfer.to]}<span style="margin-inline-start:auto" class="num">${fa(c.transfer.amount)} تومان</span></div>
+    <p class="hint">اجاره به‌تنهایی حساب رو صاف نمی‌کنه؛ ${NAMES[c.transfer.from]} این مبلغ رو هم باید به ${NAMES[c.transfer.to]} بده.</p>`;
+  h += `</div>`;
+
+  h += `<div class="card"><p class="label">درآمد این ماه</p><div class="big num">${fa(c.T)}<span class="unit">تومان</span></div>
+    <div class="split"><i class="h" style="width:${c.T ? c.ratioH * 100 : 0}%"></i><i class="k" style="width:${c.T ? (1 - c.ratioH) * 100 : 0}%"></i></div>
+    <div class="legend"><span>${NAMES.h} ${faN(Math.round(c.ratioH * 100))}٪ — ${fa(c.inc.h)}</span><span>${NAMES.k} ${faN(Math.round((1 - c.ratioH) * 100))}٪ — ${fa(c.inc.k)}</span></div></div>`;
+
+  h += `<div class="card"><p class="label">تقسیم درآمد</p>
+    <div class="row"><div class="k">پول توجیبی هر نفر <span class="muted small">${faN(S().pocketPct)}٪</span></div><div class="v num">${fa(c.pocket)}</div></div>
+    <div class="row"><div class="k">پس‌انداز <span class="muted small">${faN(S().savingsPct)}٪</span></div><div class="v num">${fa(c.savings)}</div></div>
+    <div class="row"><div class="k">بودجه خرج‌های مشترک</div><div class="v num">${fa(c.budget)}</div></div>
+    <div class="bar"><i class="${over ? 'over' : ''}" style="width:${over ? 100 : pct}%"></i></div>
+    <p class="hint" style="margin-inline:0">${c.T === 0 ? 'هنوز درآمدی ثبت نشده. با دکمه‌ی «درآمد» اضافه‌ش کن.' : over ? `${fa(c.sharedTotal - c.budget)} تومان بیشتر از بودجه خرج شده.` : `${fa(c.budget - c.sharedTotal)} تومان از بودجه مونده.`}</p></div>`;
+
+  h += `<div class="card"><p class="label">خرج‌های مشترک</p>
+    ${['h', 'k'].map(p => `<div class="row"><div class="k"><span class="who ${p}"></span>${NAMES[p]} داد</div><div class="v num">${fa(c.paid[p])}</div></div>`).join('')}
+    <div class="row"><div class="k">اجاره</div><div class="v num">${fa(c.rent)}</div></div>
+    <div class="row"><div class="k"><b>جمع</b></div><div class="v num">${fa(c.sharedTotal)}</div></div></div>`;
+
+  if (c.mine) h += `<button class="card item" style="padding:var(--s-4)" data-act="tab" data-v="me"><span class="t"><b>خرج‌های شخصی خودت</b><span>${fa(c.mine)} تومان از ${compact(c.pocket)} پول توجیبی</span></span>${ic.next}</button>`;
+  if (DEMO) h += `<p class="hint" style="text-align:center;margin-top:18px">خرج‌ها و درآمدهای واقعی آذر؛ اجاره ۳۰ میلیون نمونه‌ست و از تنظیمات عوض می‌شه</p>`;
+  return h;
+}
+
+function rowHTML(e){
+  const title = e.note || e.cat || (e.type === 'income' ? 'درآمد' : 'خرج');
+  const who = e.type === 'income' ? `<span class="ini ${e.person}">${NAMES[e.person][0]}</span>درآمد ${NAMES[e.person]}`
+    : e.shared ? `<span class="ini ${e.person}">${NAMES[e.person][0]}</span>${NAMES[e.person]} داد` : '';
+  const sub = [who, e.note && e.note !== e.cat ? esc(e.cat) : ''].filter(Boolean).join('، ');
+  return `<button class="item" data-act="edit" data-id="${e.id}">${catIcon(e.cat, '', e.type)}
+    <span class="t"><b>${esc(title)}</b><span>${sub || esc(e.cat)}</span></span>
+    <span class="a num ${e.type === 'income' ? 'in' : ''}">${e.type === 'income' ? '+' : ''}${fa(e.amount)}</span></button>`;
+}
+function dayGroups(items){
+  let h = '', cur = null;
+  for (const e of items) {
+    if (e.date !== cur) { if (cur) h += `</div>`; cur = e.date; h += `<div class="day">${dayLabel(e.date)}</div><div class="list">`; }
+    h += rowHTML(e);
+  }
+  return h + (cur ? `</div>` : '');
+}
+const byNewest = (a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0);
+function listView(){
+  const mi = monthInfo(viewRef);
+  const items = live().filter(e => monthKey(e.date) === mi.key && (e.type === 'income' || e.shared) && (!listCat || (e.type === 'expense' && e.cat === listCat))).sort(byNewest);
+  let h = monthHeader(mi);
+  if (listCat) h += `<div class="filter"><button class="chip on" data-act="clearCat">${esc(listCat)}<span class="x">✕</span></button>
+    <span class="muted small">${faN(items.length)} مورد، ${fa(items.reduce((t, e) => t + e.amount, 0))} تومان</span></div>`;
+  if (!items.length) return h + `<div class="empty">این ماه هنوز چیزی ثبت نشده.<br>با دکمه‌های «خرج» و «درآمد» شروع کن.</div>`;
+  return h + dayGroups(items) + `<p class="hint" style="text-align:center;margin-top:18px">خرج‌های شخصی توی تب «شخصی» هستن.</p>`;
+}
+
+function sharedSpend(key){
+  return live().filter(e => e.type === 'expense' && e.shared && monthKey(e.date) === key);
+}
+function personalSpend(key){
+  return live().filter(e => e.type === 'expense' && !e.shared && e.createdBy === cfg.me && monthKey(e.date) === key);
+}
+const sum = a => a.reduce((t, e) => t + e.amount, 0);
+function byCat(arr){ const m = {}; for (const e of arr) m[e.cat] = (m[e.cat] || 0) + e.amount; return m; }
+function deltaChip(now, was, hasOld){
+  if (!hasOld) return '';
+  if (!was) return `<span class="delta new">تازه</span>`;
+  const d = Math.round((now - was) / was * 100);
+  if (d === 0) return `<span class="delta flat">بدون تغییر</span>`;
+  return `<span class="delta ${d > 0 ? 'up' : 'down'}" aria-label="${faN(Math.abs(d))} درصد ${d > 0 ? 'بیشتر' : 'کمتر'}">${d > 0 ? ic.up : ic.down}${faN(Math.abs(d))}٪</span>`;
+}
+function catRows(rows, total, oldCats, hasOld, act){
+  const max = rows.length ? rows[0][1] : 1;
+  return `<div class="list">` + rows.map(([c, v]) => `
+    <button class="item cat-row" data-act="${act}" data-v="${esc(c)}" style="--c:${catMeta(c).color}">${catIcon(c)}
+      <span class="t"><b><span>${esc(c)}</span><span class="num">${fa(v)}</span></b>
+        <span class="meter"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span>
+        <span class="meta"><span>${faN(Math.round(v / total * 100))}٪ از کل</span>${deltaChip(v, oldCats[c], hasOld)}</span></span>
+    </button>`).join('') + `</div>`;
+}
+function cumulative(entries, mi){
+  const days = []; for (let d = new Date(mi.first); d <= mi.last; d = addDays(d, 1)) days.push(iso(d));
+  const per = Object.fromEntries(days.map(d => [d, 0])); for (const e of entries) if (e.date in per) per[e.date] += e.amount;
+  let run = 0; return {days, per, cum:days.map(d => (run += per[d]))};
+}
+
+/* this month's running total against last month's, day by day (day 1 on the right) */
+function paceChart(cur, old, mi, prev){
+  const A = cumulative(cur, mi), B = cumulative(old, prev), today = todayIso();
+  const n = A.days.length, lastIdx = Math.max(0, A.days.filter(d => d <= today).length - 1);
+  const top = Math.max(A.cum[lastIdx], old.length ? B.cum[B.cum.length - 1] : 0, 1) * 1.08;
+  const X = (i, len) => 300 - i / (len - 1) * 300, Y = v => 120 - v / top * 120;
+  const line = (cum, upto, len) => cum.slice(0, upto + 1).map((v, i) => `${i ? 'L' : 'M'}${X(i, len).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const pm = JM[prev.m - 1], mm = JM[mi.m - 1];
+  const sameDay = old.length ? B.cum[Math.min(lastIdx, B.cum.length - 1)] : 0, diff = A.cum[lastIdx] - sameDay;
+  const caption = !old.length ? `تا روز ${faN(lastIdx + 1)} ${compact(A.cum[lastIdx])} تومان خرج مشترک.`
+    : `تا روز ${faN(lastIdx + 1)} ${compact(A.cum[lastIdx])} تومان خرج شده؛ ${diff >= 0 ? `<b style="color:var(--red)">${compact(diff)} بیشتر</b>` : `<b style="color:var(--green)">${compact(-diff)} کمتر</b>`} از همین روزِ ${pm}.`;
+  const grid = [.25, .5, .75].map(f => `<line x1="0" x2="300" y1="${(120 * f).toFixed(1)}" y2="${(120 * f).toFixed(1)}" stroke="var(--sep)" vector-effect="non-scaling-stroke"/>`).join('');
+  const curLine = line(A.cum, lastIdx, n);
+  return `<p class="section">روند خرج ${mm}</p><div class="card"><p style="margin:0" class="small">${caption}</p>
+    <div class="pace"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">${grid}
+      ${old.length ? `<path d="${line(B.cum, B.cum.length - 1, B.cum.length)}" fill="none" stroke="var(--sec)" stroke-width="1.8" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>` : ''}
+      <path d="${curLine}L${X(lastIdx, n).toFixed(1)},120L300,120Z" fill="color-mix(in srgb,var(--accent) 14%,transparent)"/>
+      <path d="${curLine}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg><span class="now" style="left:${(X(lastIdx, n) / 3).toFixed(2)}%;top:${(Y(A.cum[lastIdx]) / 1.2).toFixed(2)}%"></span></div>
+    <div class="days-axis"><span>${faN(1)} ${mm}</span><span>${faN(Math.ceil(n / 2))}</span><span>${faN(n)}</span></div>
+    <div class="legend2"><span class="solid">${mm}</span>${old.length ? `<span class="dash">${pm}</span>` : ''}</div></div>`;
+}
+
+function statsView(){
+  const mi = monthInfo(viewRef), prev = monthInfo(addDays(mi.first, -1));
+  const cur = sharedSpend(mi.key), old = sharedSpend(prev.key), hasOld = old.length > 0;
+  let h = monthHeader(mi);
+  if (!cur.length) return h + `<div class="empty">این ماه هنوز خرج مشترکی ثبت نشده.<br>آمار با اولین خرج ساخته می‌شه.</div>`;
+  const total = sum(cur), oldTotal = sum(old), cats = byCat(cur), oldCats = byCat(old);
+  const rows = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const pm = JM[prev.m - 1], mm = JM[mi.m - 1];
+
+  // 1. total, change vs last month, and the whole month as one strip
+  const top6 = rows.slice(0, 6), rest = rows.slice(6).reduce((t, r) => t + r[1], 0);
+  const seg = [...top6, ...(rest ? [['بقیه', rest]] : [])];
+  const segColor = c => c === 'بقیه' ? 'var(--ter)' : catMeta(c).color;
+  h += `<div class="card"><div class="hero-k"><p class="label" style="margin:0">خرج مشترک ${mm}، بدون اجاره</p>${deltaChip(total, oldTotal, hasOld)}</div>
+    <div class="big num">${fa(total)}<span class="unit">تومان</span></div>
+    <p class="hint" style="margin:0">${hasOld ? `${pm}: ${fa(oldTotal)} تومان` : 'مقایسه با ماه قبل از ماه دوم شروع می‌شه.'}</p>
+    <div class="strip" role="img" aria-label="سهم هر دسته">${seg.map(([c, v]) => `<i style="flex:${v};--c:${segColor(c)}"></i>`).join('')}</div>
+    <div class="strip-l">${seg.slice(0, 4).map(([c, v]) => `<span style="--c:${segColor(c)}">${esc(c)} ${faN(Math.round(v / total * 100))}٪</span>`).join('')}</div></div>`;
+
+  // 2. takeaways in plain words
+  const tips = [];
+  const [c1, v1] = rows[0];
+  tips.push([c1, `<b>${esc(c1)}</b> با ${faN(Math.round(v1 / total * 100))}٪ بیشترین سهم خرج‌های ${mm} رو داشته: ${compact(v1)} تومان.`]);
+  if (hasOld) {
+    const ch = rows.filter(([c]) => oldCats[c]).map(([c, v]) => [c, v - oldCats[c]]).sort((a, b) => b[1] - a[1]);
+    if (ch.length && ch[0][1] > 0) {
+      if (ch[0][0] === c1) tips[0][1] = tips[0][1].replace(/\.$/, `؛ ${compact(ch[0][1])} بیشتر از ${pm}.`);
+      else tips.push([ch[0][0], `<b>${esc(ch[0][0])}</b> نسبت به ${pm} ${compact(ch[0][1])} تومان بیشتر شده.`]);
+    }
+    const dn = ch[ch.length - 1];
+    if (dn && dn[1] < 0) tips.push([dn[0], `<b>${esc(dn[0])}</b> ${compact(-dn[1])} تومان کمتر از ${pm} بوده.`]);
+  }
+  h += `<p class="section">خلاصه ${mm}</p><div class="card" style="padding-block:6px">${tips.map(([c, t]) => `<div class="tip">${catIcon(c)}<p>${t}</p></div>`).join('')}</div>`;
+
+  // 3. pace against last month
+  h += paceChart(cur, old, mi, prev);
+
+  // 4. categories, ranked; tap for the detail
+  h += `<p class="section">به تفکیک دسته</p>` + catRows(rows, total, oldCats, hasOld, 'catOpen');
+
+  // 5. day by day
+  const A = cumulative(cur, mi), today = todayIso();
+  const passed = A.days.filter(d => d <= today).length || A.days.length;
+  const dmax = Math.max(...Object.values(A.per)) || 1;
+  const peak = A.days.reduce((a, b) => A.per[b] > A.per[a] ? b : a);
+  const avg = total / passed;
+  h += `<p class="section">خرج روزانه</p><div class="card">
+    <div class="days" role="img" aria-label="خرج هر روز">${A.days.map((d, i) => `<i class="${d > today ? 'future' : d === peak ? 'peak' : ''}" style="height:${Math.max(2, A.per[d] / dmax * 100)}%" title="${faN(i + 1)}: ${fa(A.per[d])}"></i>`).join('')}
+      <div class="avg" style="bottom:${(avg / dmax * 100).toFixed(1)}%"><span>میانگین</span></div></div>
+    <div class="days-axis"><span>${faN(1)}</span><span>${faN(Math.ceil(A.days.length / 2))}</span><span>${faN(A.days.length)}</span></div>
+    <div class="row"><div class="k">میانگین هر روز</div><div class="v num">${fa(avg)}</div></div>
+    <div class="row"><div class="k"><span class="who" style="background:var(--c-orange);border-radius:3px"></span>پرخرج‌ترین روز</div><div class="v">${dayLabel(peak)}، <span class="num">${fa(A.per[peak])}</span></div></div></div>`;
+
+  // 6. biggest single expenses
+  h += `<p class="section">۵ خرج بزرگ ${mm}</p><div class="list">${[...cur].sort((a, b) => b.amount - a.amount).slice(0, 5).map(rowHTML).join('')}</div>`;
+  if (DEMO && prev.y === 1405 && prev.m === 8 && hasOld) h += `<p class="hint" style="text-align:center;margin-top:18px">اعداد آبان نمونه‌ان، فقط برای اینکه مقایسه دیده بشه.</p>`;
+  return h;
+}
+
+/* category detail, opened in the bottom sheet */
+let sheetMode = 'form', sheetCat = null, sheetPersonal = false;
+function renderCatSheet(){
+  const mi = monthInfo(viewRef), prev = monthInfo(addDays(mi.first, -1)), c = sheetCat;
+  const src = k => sheetPersonal ? personalSpend(k) : sharedSpend(k);
+  const monthAll = src(mi.key), prevAll = src(prev.key);
+  const items = monthAll.filter(e => e.cat === c).sort(byNewest), was = sum(prevAll.filter(e => e.cat === c));
+  const v = sum(items), mx = Math.max(v, was, 1), color = catMeta(c).color;
+  $('#sheetHead').innerHTML = `<button class="link" data-act="close">بستن</button><h2>${esc(c)}</h2><span style="width:40px"></span>`;
+  $('#sheetBody').innerHTML = `<div class="stack">
+    <div class="card" style="margin:0"><div class="sheet-cat">${catIcon(c)}<div style="flex:1;min-width:0"><div class="big num" style="font-size:var(--t-big)">${fa(v)}<span class="unit">تومان</span></div>
+      <p class="hint" style="margin:0">${faN(items.length)} مورد، ${faN(Math.round(v / (sum(monthAll) || 1) * 100))}٪ از ${sheetPersonal ? 'خرج‌های شخصی' : 'خرج‌های مشترک'} ${JM[mi.m - 1]}</p></div>${deltaChip(v, was, prevAll.length > 0)}</div>
+      ${prevAll.length ? `<div class="cmp" style="--c:${color}">
+        <span>${JM[mi.m - 1]}</span><i style="width:${(v / mx * 100).toFixed(1)}%"></i><span class="num">${compact(v)}</span>
+        <span class="muted">${JM[prev.m - 1]}</span><i class="was" style="width:${Math.max(1, was / mx * 100).toFixed(1)}%"></i><span class="num muted">${was ? compact(was) : 'هیچی'}</span>
+      </div>` : ''}</div>
+    <div><p class="label">همه‌ی خرج‌های «${esc(c)}»</p><div class="list">${items.map(rowHTML).join('')}</div></div>
+  </div>`;
+}
+
+/* ---------- personal tab ---------- */
+function personalView(){
+  const mi = monthInfo(viewRef), prev = monthInfo(addDays(mi.first, -1)), c = compute(mi.key);
+  const mine = personalSpend(mi.key).sort(byNewest), old = personalSpend(prev.key);
+  const total = sum(mine), pocket = c.pocket, left = pocket - total;
+  let h = monthHeader(mi);
+  h += `<div class="card"><p class="label">خرج‌های شخصی ${NAMES[cfg.me]} در ${JM[mi.m - 1]}</p>
+    <div class="big num">${fa(total)}<span class="unit">تومان</span></div>
+    ${pocket ? `<div class="bar"><i class="${left < 0 ? 'over' : ''}" style="width:${Math.min(100, total / pocket * 100).toFixed(1)}%"></i></div>
+    <p class="hint" style="margin-inline:0">${left >= 0 ? `${fa(left)} تومان از پول توجیبی‌ت (${compact(pocket)}) مونده.` : `${fa(-left)} تومان بیشتر از پول توجیبی‌ت (${compact(pocket)}) خرج کردی.`}</p>`
+    : `<p class="hint" style="margin-inline:0">پول توجیبی بعد از ثبت درآمدهای این ماه حساب می‌شه.</p>`}
+    <p class="hint" style="margin:2px 0 0">این صفحه فقط روی گوشی خودت دیده می‌شه.</p></div>`;
+  if (!mine.length) return h + `<div class="empty">هنوز خرج شخصی‌ای ثبت نکردی.<br>دکمه‌ی «خرج» رو بزن؛ اینجا خودش روی «شخصی» تنظیم می‌شه.</div>`;
+  const rows = Object.entries(byCat(mine)).sort((a, b) => b[1] - a[1]);
+  h += `<p class="section">به تفکیک دسته</p>` + catRows(rows, total, byCat(old), old.length > 0, 'catOpenMe');
+  h += dayGroups(mine);
+  if (DEMO) h += `<p class="hint" style="text-align:center;margin-top:18px">خرج‌های شخصی این صفحه نمونه‌ان.</p>`;
+  return h;
+}
+
+function settingsView(){
+  const s = S();
+  const catChips = (k) => s[k].map((c, i) => `<button class="chip" data-act="catDel" data-k="${k}" data-i="${i}">${esc(c)}<span class="x">✕</span></button>`).join('');
+  return `<header class="top"><div class="top-row"><h1 class="title">تنظیمات</h1>${syncPill()}</div></header>
+  <p class="section">تقسیم درآمد</p>
+  <div class="card">
+    <div class="set-row"><span>پول توجیبی هر نفر<br><span class="muted small">درصد از کل درآمد دو نفر</span></span><input class="num" inputmode="decimal" data-set="pocketPct" value="${faN(s.pocketPct)}"></div>
+    <div class="set-row"><span>پس‌انداز<br><span class="muted small">درصد از کل درآمد</span></span><input class="num" inputmode="decimal" data-set="savingsPct" value="${faN(s.savingsPct)}"></div>
+    <div class="set-row"><span>اجاره ماهانه<br><span class="muted small">تومان</span></span><input class="num" inputmode="numeric" data-set="rent" value="${s.rent ? fa(s.rent) : ''}" placeholder="۰"></div>
+  </div>
+  <p class="section">دسته‌های خرج</p>
+  <div class="card"><div class="chips">${catChips('expenseCats')}</div>
+    <input class="field" style="margin-top:12px" placeholder="دسته تازه بنویس و Enter بزن" data-add="expenseCats"></div>
+  <p class="section">دسته‌های درآمد</p>
+  <div class="card"><div class="chips">${catChips('incomeCats')}</div>
+    <input class="field" style="margin-top:12px" placeholder="دسته تازه بنویس و Enter بزن" data-add="incomeCats"></div>
+  <p class="section">این گوشی</p>
+  <div class="card">
+    <div class="set-row"><span>این گوشیِ کیه؟</span><div class="seg" style="width:170px">${['h', 'k'].map(p => `<button class="${cfg.me === p ? 'on' : ''}" data-act="me" data-v="${p}">${NAMES[p]}</button>`).join('')}</div></div>
+    <div class="set-row"><span>ظاهر</span><div class="seg" style="width:210px">${[['auto', 'خودکار'], ['light', 'روشن'], ['dark', 'تیره']].map(([v, t]) => `<button class="${theme === v ? 'on' : ''}" data-act="theme" data-v="${v}">${t}</button>`).join('')}</div></div>
+    <div class="set-row col"><span>رنگ اصلی</span><div class="swatches">${['blue', 'teal', 'purple', 'green', 'magenta', 'orange', 'gray'].map(c => `<button class="sw ${primary === c ? 'on' : ''}" style="--s:var(--c-${c}-bold)" data-act="primary" data-v="${c}" aria-label="${c}"></button>`).join('')}</div></div>
+    <div class="set-row"><span>همگام‌سازی</span><span class="muted small ltr">${cfg.local ? '—' : esc(cfg.repo)}</span></div>
+  </div>
+  <div class="stack" style="margin-top:14px">
+    ${cfg.local ? `<button class="btn ghost" data-act="relink">به گیت‌هاب وصل کن</button>` : `<button class="btn ghost" data-act="sync">الان همگام کن</button>`}
+    ${DEMO ? '' : `<button class="btn ghost" data-act="export">نسخه پشتیبان بگیر</button>`}
+    ${cfg.local ? '' : `<button class="btn danger" data-act="unlink">${unlinkArmed ? 'مطمئنی؟ دوباره بزن تا جدا بشه' : 'این گوشی رو جدا کن'}</button>`}
+  </div>
+  <p class="hint" style="text-align:center;margin-top:18px">هم‌جیب، خرج‌های شخصی فقط روی گوشی خود آدم نشون داده می‌شن.</p>`;
+}
+
+let setupErr = '', unlinkArmed = false;
+function setupView(){
+  const prev = LS.get('hamjeeb.cfgDraft', {});
+  return `<div class="setup stack">
+    <div><img class="logo" src="icon-192.png" alt=""><h1 class="title">هم‌جیب</h1>
+    <p class="muted" style="margin:4px 0 0">حساب خرج‌های مشترک هانیه و کاوه</p></div>
+    <div><p class="label">این گوشیِ کیه؟</p><div class="seg" id="setupMe">${['h', 'k'].map(p => `<button class="${prev.me === p ? 'on' : ''}" data-act="setupMe" data-v="${p}">${NAMES[p]}</button>`).join('')}</div></div>
+    <div><p class="label">مخزن گیت‌هاب</p><input class="field ltr" id="repo" placeholder="haniye/ham-jeeb-data" value="${esc(prev.repo || '')}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <div><p class="label">توکن</p><input class="field ltr" id="token" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="hint">توکن فقط روی همین گوشی ذخیره می‌شه.</p></div>
+    ${setupErr ? `<p class="err small" style="margin:0">${esc(setupErr)}</p>` : ''}
+    <button class="btn" data-act="setupGo">وصل شو و شروع کن</button>
+    <button class="btn ghost" data-act="setupLocal">فعلاً فقط روی این گوشی</button>
+  </div>`;
+}
+
+/* ---------- spring (critically damped by default, interruptible) ---------- */
+function spring({from, to, velocity = 0, response = .35, damping = 1, onUpdate, onDone}){
+  const k = Math.pow(2 * Math.PI / response, 2), c = 4 * Math.PI * damping / response;
+  let x = from, v = velocity, last = performance.now(), raf, stopped = false;
+  function step(now){
+    if (stopped) return;
+    let dt = Math.min(.064, (now - last) / 1000); last = now;
+    while (dt > 0) { const h = Math.min(dt, 1 / 240); const a = -k * (x - to) - c * v; v += a * h; x += v * h; dt -= h; }
+    onUpdate(x);
+    if (Math.abs(x - to) < .3 && Math.abs(v) < 5) { onUpdate(to); onDone && onDone(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+  return {stop(){ stopped = true; cancelAnimationFrame(raf); return {x, v}; }};
+}
+
+/* ---------- sheet ---------- */
+const sheet = $('#sheet'), scrim = $('#scrim');
+let sheetY = 0, sheetAnim = null, sheetOpen = false, f = null;
+const sheetH = () => sheet.offsetHeight || innerHeight;
+function setSheetY(y){
+  sheetY = y; const H = sheetH();
+  const shown = y < 0 ? -Math.pow(-y, .7) : y;                       // rubber-band upward
+  sheet.style.transform = `translateY(${shown}px)`;
+  scrim.style.opacity = Math.max(0, Math.min(1, 1 - y / H));
+}
+function animateSheet(to, velocity = 0, damping = 1, done){
+  if (sheetAnim) sheetAnim.stop();
+  if (reduceMotion) { setSheetY(to); done && done(); return; }
+  sheetAnim = spring({from:sheetY, to, velocity, damping, response:.34, onUpdate:setSheetY, onDone:() => { sheetAnim = null; done && done(); }});
+}
+function openSheet(){
+  sheetOpen = true; sheet.style.visibility = 'visible'; scrim.style.pointerEvents = 'auto';
+  if (!sheetAnim) setSheetY(sheetH());
+  animateSheet(0);
+}
+function closeSheet(velocity = 0){
+  sheetOpen = false; scrim.style.pointerEvents = 'none';
+  document.activeElement && document.activeElement.blur();
+  animateSheet(sheetH() + 20, velocity, 1, () => { if (!sheetOpen) sheet.style.visibility = 'hidden'; });
+}
+// drag to dismiss from the grabber or the sheet header
+(function(){
+  let drag = null;
+  const start = e => {
+    if (e.target.closest('button')) return;
+    drag = {y0:e.clientY, s0:sheetY, hist:[[e.timeStamp, e.clientY]]};
+    if (sheetAnim) { sheetAnim.stop(); sheetAnim = null; }            // grab it mid-flight
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const move = e => {
+    if (!drag) return;
+    setSheetY(drag.s0 + (e.clientY - drag.y0));
+    drag.hist.push([e.timeStamp, e.clientY]); if (drag.hist.length > 6) drag.hist.shift();
+  };
+  const end = () => {
+    if (!drag) return;
+    const h = drag.hist, a = h[0], b = h[h.length - 1];
+    const v = b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;   // px/s
+    const projected = sheetY + (v / 1000) * .998 / (1 - .998);
+    drag = null;
+    if (projected > sheetH() * .5) closeSheet(v); else animateSheet(0, v, .85);
+  };
+  for (const el of [$('#grab'), $('#sheetHead')]) {
+    el.addEventListener('pointerdown', start); el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  scrim.addEventListener('click', () => closeSheet());
+})();
+
+function newForm(over = {}){
+  return {id:null, type:'expense', amount:0, shared:true, person:cfg.me, cat:null, note:'', date:todayIso(), sms:'', smsOpen:false, smsOk:'', ...over};
+}
+function renderSheet(focusAmount){
+  const isInc = f.type === 'income';
+  const cats = isInc ? S().incomeCats : S().expenseCats;
+  $('#sheetHead').innerHTML = `<button class="link" data-act="close">بستن</button><h2>${f.id ? (isInc ? 'ویرایش درآمد' : 'ویرایش خرج') : isInc ? 'درآمد تازه' : 'خرج تازه'}</h2>
+    <button class="link" style="font-weight:700" data-act="save">ذخیره</button>`;
+  const d = J(fromIso(f.date));
+  $('#sheetBody').innerHTML = `<div class="stack">
+    <div><div class="amount"><input id="amt" class="num" style="${isInc ? 'color:var(--green)' : ''}" inputmode="numeric" placeholder="۰" value="${f.amount ? fa(f.amount) : ''}" autocomplete="off"></div><div class="amount-unit">تومان</div></div>
+    ${isInc ? `<div><p class="label">درآمد کیه؟</p>
+    <div class="seg">${['h', 'k'].map(p => `<button class="${f.person === p ? 'on' : ''}" data-act="f" data-k="who" data-v="${p}">${NAMES[p]}</button>`).join('')}</div></div>`
+    : `<div><p class="label">کی پرداخت کرد؟</p>
+    <div class="seg">${[['h', `${NAMES.h} داد`], ['k', `${NAMES.k} داد`], ['me', 'شخصی']].map(([v, t]) => `<button class="${(v === 'me' ? !f.shared : f.shared && f.person === v) ? 'on' : ''}" data-act="f" data-k="who" data-v="${v}">${t}</button>`).join('')}</div>
+    ${f.shared ? '' : `<p class="hint">فقط روی گوشی خودت دیده می‌شه و توی حساب مشترک نمیاد.</p>`}</div>`}
+    <div><p class="label">دسته</p><div class="chips">${cats.map(c => `<button class="chip ${f.cat === c ? 'on' : ''}" data-act="f" data-k="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+    <div><p class="label">توضیح</p><input class="field" id="note" placeholder="اختیاری" value="${esc(f.note)}"></div>
+    <div><p class="label">تاریخ: ${faN(d.d)} ${JM[d.m - 1]} ${faN(d.y)}</p>
+      <div class="chips">
+        <button class="chip ${f.date === todayIso() ? 'on' : ''}" data-act="f" data-k="date" data-v="${todayIso()}">امروز</button>
+        <button class="chip ${f.date === iso(addDays(new Date(), -1)) ? 'on' : ''}" data-act="f" data-k="date" data-v="${iso(addDays(new Date(), -1))}">دیروز</button>
+        <label class="chip" style="position:relative">روز دیگه<input type="date" id="dateIn" value="${f.date}" max="${todayIso()}" style="position:absolute;inset:0;opacity:0"></label>
+      </div></div>
+    ${f.id ? '' : `<div>${f.smsOpen ? `<p class="label">متن پیامک بانک رو اینجا بچسبون</p><textarea class="field" id="sms" placeholder="مثلاً: برداشت ۱,۲۵۰,۰۰۰ ریال…">${esc(f.sms)}</textarea>
+      ${f.smsOk ? `<p class="sms-ok">${esc(f.smsOk)}</p>` : ''}` : `<button class="btn ghost" data-act="smsOpen">از پیامک بانک پر کن</button>`}</div>`}
+    ${f.id ? `<button class="btn danger" data-act="del">حذف</button>` : ''}
+  </div>`;
+  if (focusAmount) setTimeout(() => $('#amt') && $('#amt').focus({preventScroll:true}), reduceMotion ? 0 : 280);
+}
+function applySMS(text){
+  f.sms = text;
+  const p = parseSMS(text);
+  if (p.type) f.type = p.type;
+  if (p.amount) f.amount = p.amount;
+  if (p.date) f.date = p.date;
+  if (p.cat) f.cat = p.cat;
+  f.smsOk = p.amount ? `خونده شد: ${p.type === 'income' ? 'واریز' : 'برداشت'} ${fa(p.amount)} تومان` : '';
+}
+
+function saveForm(){
+  if (!f.amount) { const a = $('#amt'); a && a.focus(); toast('اول مبلغ رو بنویس'); return; }
+  const now = Date.now();
+  const shared = f.type === 'income' ? true : f.shared;
+  const entry = {
+    id:f.id || uid(), type:f.type, amount:f.amount, shared,
+    person:shared ? f.person : cfg.me, cat:f.cat || 'سایر', note:f.note.trim(), date:f.date,
+    createdBy:f.createdBy || cfg.me, createdAt:f.createdAt || now, updatedAt:now
+  };
+  const i = data.entries.findIndex(e => e.id === entry.id);
+  if (i >= 0) data.entries[i] = entry; else data.entries.push(entry);
+  viewRef = fromIso(entry.date);
+  touch(); closeSheet(); render();
+  toast(f.id ? 'ذخیره شد' : 'ثبت شد');
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg, action, fn){
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button id="toastBtn">${esc(action)}</button>` : ''}`;
+  if (action) $('#toastBtn').onclick = () => { fn(); t.classList.remove('on'); };
+  t.classList.add('on'); clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), action ? 5000 : 1800);
+}
+
+/* ---------- actions ---------- */
+const act = {
+  tab(t){ tab = t.dataset.v; listCat = null; render(); scrollTo(0, 0); },
+  clearCat(){ listCat = null; render(); },
+  month(t){
+    const mi = monthInfo(viewRef);
+    viewRef = +t.dataset.v < 0 ? addDays(mi.first, -1) : addDays(mi.last, 1);
+    if (viewRef > new Date()) viewRef = new Date();
+    render();
+  },
+  add(t){ f = newForm({type:t.dataset.v, ...(tab === 'me' && t.dataset.v === 'expense' ? {shared:false} : {})}); sheetMode = 'form'; renderSheet(true); openSheet(); },
+  edit(t){
+    const e = data.entries.find(x => x.id === t.dataset.id); if (!e) return;
+    f = newForm({...e}); sheetMode = 'form'; renderSheet(false); if (!sheetOpen) openSheet();
+  },
+  catOpen(t){ sheetCat = t.dataset.v; sheetPersonal = false; sheetMode = 'cat'; renderCatSheet(); openSheet(); },
+  catOpenMe(t){ sheetCat = t.dataset.v; sheetPersonal = true; sheetMode = 'cat'; renderCatSheet(); openSheet(); },
+  f(t){
+    const k = t.dataset.k, v = t.dataset.v;
+    const amt = $('#amt'); if (amt) f.amount = toNum(amt.value);
+    const note = $('#note'); if (note) f.note = note.value;
+    if (k === 'type') { if (f.type !== v) f.cat = null; f.type = v; }
+    else if (k === 'who') { if (v === 'me') { f.shared = false; f.person = cfg.me; } else { f.shared = true; f.person = v; } }
+    else if (k === 'cat') f.cat = f.cat === v ? null : v;
+    else f[k] = v;
+    renderSheet(false);
+  },
+  smsOpen(){
+    const amt = $('#amt'); if (amt) f.amount = toNum(amt.value);
+    f.smsOpen = true; renderSheet(false);
+    const box = $('#sms');
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(txt => {
+        if (txt && /\d{4,}|[۰-۹]{4,}|ریال|برداشت|واریز/.test(txt)) { applySMS(txt); renderSheet(false); }
+        else box && box.focus();
+      }).catch(() => box && box.focus());
+    } else box && box.focus();
+  },
+  save(){ saveForm(); },
+  close(){ closeSheet(); },
+  del(){
+    const e = data.entries.find(x => x.id === f.id); if (!e) return;
+    e.deleted = true; e.updatedAt = Date.now(); touch(); closeSheet(); render();
+    toast('حذف شد', 'برگردون', () => { e.deleted = false; e.updatedAt = Date.now(); touch(); render(); });
+  },
+  sync(){ if (!cfg.local) { syncMsg = ''; sync(); } },
+  primary(t){ primary = t.dataset.v; LS.set('hamjeeb.primary', primary); applyTheme(); render(); },
+  theme(t){ theme = t.dataset.v; LS.set('hamjeeb.theme', theme); applyTheme(); render(); },
+  me(t){ cfg.me = t.dataset.v; LS.set('hamjeeb.cfg', cfg); render(); },
+  catDel(t){
+    const k = t.dataset.k, i = +t.dataset.i, name = S()[k][i];
+    S()[k].splice(i, 1); S().updatedAt = Date.now(); touch(); render();
+    toast(`«${name}» حذف شد`, 'برگردون', () => { S()[k].splice(i, 0, name); S().updatedAt = Date.now(); touch(); render(); });
+  },
+  export(){
+    const blob = new Blob([JSON.stringify(data, null, 1)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ham-jeeb-backup-${todayIso()}.json`; a.click();
+  },
+  unlink(){
+    if (!unlinkArmed) { unlinkArmed = true; render(); toast('داده‌ها توی گیت‌هاب می‌مونن'); setTimeout(() => { unlinkArmed = false; if (tab === 'settings') render(); }, 4000); return; }
+    unlinkArmed = false;
+    LS.set('hamjeeb.cfgDraft', {me:cfg.me, repo:cfg.repo}); cfg = null; LS.del('hamjeeb.cfg'); render();
+  },
+  relink(){ LS.set('hamjeeb.cfgDraft', {me:cfg.me}); cfg = null; LS.del('hamjeeb.cfg'); render(); },
+  setupMe(t){ const d = LS.get('hamjeeb.cfgDraft', {}); d.me = t.dataset.v; d.repo = $('#repo').value; LS.set('hamjeeb.cfgDraft', d);
+    document.querySelectorAll('#setupMe button').forEach(b => b.classList.toggle('on', b === t)); },
+  async setupGo(t){
+    const d = LS.get('hamjeeb.cfgDraft', {});
+    const repo = $('#repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+    const token = $('#token').value.trim();
+    setupErr = '';
+    if (!d.me) setupErr = 'اول بگو این گوشیِ کیه.';
+    else if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) setupErr = 'اسم مخزن درست نیست. این شکلی بنویسش: haniye/ham-jeeb-data';
+    else if (!token) setupErr = 'توکن رو بچسبون.';
+    if (setupErr) { LS.set('hamjeeb.cfgDraft', {...d, repo}); render(); return; }
+    t.disabled = true; t.textContent = 'در حال بررسی…';
+    try {
+      const r = await fetch(`https://api.github.com/repos/${repo}`, {cache:'no-store', headers:{'Authorization':`Bearer ${token}`, 'Accept':'application/vnd.github+json'}});
+      if (r.status === 404) throw new Error('مخزن پیدا نشد. اسمش رو چک کن و ببین توکن به این مخزن دسترسی داره.');
+      if (r.status === 401) throw new Error('توکن قبول نشد. شاید منقضی شده؛ یه توکن تازه بساز.');
+      if (!r.ok) throw new Error('گیت‌هاب الان جواب نمی‌ده (' + r.status + '). چند دقیقه دیگه دوباره امتحان کن.');
+    } catch (e) {
+      setupErr = e instanceof TypeError ? 'به گیت‌هاب وصل نشد. اینترنت رو چک کن و دوباره بزن.' : e.message;
+      LS.set('hamjeeb.cfgDraft', {...d, repo}); render(); return;
+    }
+    cfg = {me:d.me, repo, token}; LS.set('hamjeeb.cfg', cfg); LS.del('hamjeeb.cfgDraft');
+    dirty = true; persist(); render(); sync(); handleShare();
+  },
+  setupLocal(){
+    const d = LS.get('hamjeeb.cfgDraft', {});
+    if (!d.me) { setupErr = 'اول بگو این گوشیِ کیه.'; render(); return; }
+    cfg = {me:d.me, local:true}; LS.set('hamjeeb.cfg', cfg); LS.del('hamjeeb.cfgDraft'); setupErr = ''; render(); handleShare();
+  }
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const fn = act[t.dataset.act]; if (fn) fn(t, e);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'amt' || t.dataset.set === 'rent') {
+    const n = toNum(t.value); t.value = n ? fa(n) : '';
+    if (t.id === 'amt') f.amount = n;
+  } else if (t.id === 'note') f.note = t.value;
+  else if (t.id === 'sms') { applySMS(t.value); const pos = t.selectionStart; renderSheet(false); const s = $('#sms'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'dateIn' && t.value) { f.date = t.value; const a = $('#amt'); if (a) f.amount = toNum(a.value); renderSheet(false); }
+  if (t.dataset.set) {
+    const v = t.dataset.set === 'rent' ? toNum(t.value) : Math.max(0, Math.min(100, parseFloat(normDigits(t.value).replace(/[^\d.]/g, '')) || 0));
+    S()[t.dataset.set] = v; S().updatedAt = Date.now(); touch(); render();
+  }
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.add) {
+    const v = t.value.trim(); const list = S()[t.dataset.add];
+    if (v && !list.includes(v)) { list.push(v); S().updatedAt = Date.now(); touch(); render(); const n = document.querySelector(`[data-add="${t.dataset.add}"]`); n && n.focus(); }
+  }
+  if (e.key === 'Escape' && sheetOpen) closeSheet();
+});
+
+/* ---------- share target (Android: Share → هم‌جیب) ---------- */
+function handleShare(){
+  const q = new URLSearchParams(location.search);
+  const text = [q.get('title'), q.get('text'), q.get('url')].filter(Boolean).join('\n');
+  if (!text || !cfg) return;
+  history.replaceState(null, '', location.pathname);
+  f = newForm({smsOpen:true}); applySMS(text); renderSheet(false); openSheet();
+}
+
+/* shown inside the phone frame of the prototype: leave room for its status bar and home bar */
+if (/[?&]frame\b/.test(location.search)) document.documentElement.classList.add('framed');
+
+/* ---------- theme ---------- */
+const hostTheme = document.documentElement.dataset.theme;      // set by the viewer, if any
+let theme = LS.get('hamjeeb.theme', 'auto'), primary = LS.get('hamjeeb.primary', 'blue');
+function applyTheme(){
+  const r = document.documentElement;
+  if (primary === 'blue') delete r.dataset.primary; else r.dataset.primary = primary;
+  if (theme === 'auto') { if (hostTheme) r.dataset.theme = hostTheme; else delete r.dataset.theme; }
+  else r.dataset.theme = theme;
+}
+applyTheme();
+
+const DEMO = false;   // the real app starts empty
+
+/* ---------- start ---------- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+render();
+handleShare();
+if (cfg && !cfg.local) sync();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { render(); sync(); } });
+addEventListener('online', () => sync());
+setInterval(() => { if (document.visibilityState === 'visible') sync(); }, 60000);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
